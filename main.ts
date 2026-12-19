@@ -8,16 +8,15 @@ import {
 import { dirname } from "node:path";
 
 // Funniest excuse for being late to work.
-// The excuse has to be sendable to a real boss, so it opens with a
-// plain apology and a concrete delay, then owns the mistake: the
-// narrator grabbed a left shoe from two different pairs and walked
-// all the way to the elevator without noticing. The reveal lands
-// when the elevator doors open — the most public possible moment
-// to look down — which is why the delay is 20 minutes, not two:
-// that is the walk back home to swap one shoe and return.
+// The delay is stated up front with a concrete number, then the
+// cause turns out to be a wild turkey fighting its own reflection
+// in the bumper. The comedy is that the narrator was not careless
+// or stuck in traffic; a territorial bird treated the car as a
+// rival and would not stand down, so leaving meant waiting out
+// a fight the turkey was having with itself.
 const entry =
-  "Sorry I'm 20 minutes late — I put on two different left shoes " +
-  "and only noticed when the elevator doors opened.";
+  "Stuck in my driveway for 25 minutes because a wild turkey " +
+  "picked a fight with its own reflection in my bumper.";
 
 if (entry.length < 1 || entry.length > 140) {
   throw new Error(`entry length ${entry.length} outside 1..140`);
@@ -27,6 +26,12 @@ if (entry.includes("\n") || entry.includes("\r")) {
 }
 if (entry !== entry.trim()) {
   throw new Error("entry must not have leading or trailing whitespace");
+}
+if (entry.includes("  ")) {
+  throw new Error("entry must not contain double spaces");
+}
+if (!/[.!?]$/.test(entry)) {
+  throw new Error("entry must end with terminal punctuation");
 }
 
 const out = process.env.ENTRY_OUT || "/output/entry.txt";
